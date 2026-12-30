@@ -1,0 +1,9 @@
+data/raw/
+data/corpus/
+data/index/
+__pycache__/
+.~*
+data/questions/all.jsonl
+data/questions/dev.jsonl
+data/questions/holdout.jsonl
+data/questions/batch_*.jsonl
