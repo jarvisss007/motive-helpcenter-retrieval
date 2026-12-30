@@ -1,0 +1,42 @@
+qid,retriever,type,gold_rank_in_top20,top1,gold_title,top1_title,question
+q013,bm25,Partners & Integrations,,other section,Install the Insurance App,Users with Dual Roles,Which Motive user roles are able to set up an insurance provider's app from the web dashboard?
+q016,dense,Products,,other section,Transaction Metadata Capture,Prompts at the pump,Through which channels can a driver enter a custom field like a Project ID before using a Motive Card?
+q016,hybrid,Products,,other section,Transaction Metadata Capture,Card Management,Through which channels can a driver enter a custom field like a Project ID before using a Motive Card?
+q025,bm25,Products,20,same section,Buy products from the Motive Shop,Motive Shop Introduction,Customers in which countries are eligible to order hardware through the Motive Shop?
+q025,hybrid,Products,11,same section,Buy products from the Motive Shop,Motive Shop Introduction,Customers in which countries are eligible to order hardware through the Motive Shop?
+q032,bm25,Other,,other section,Disable Auto-Decline for Cards,Auto-Decline: Location Mismatch (Dashboard),Why would a Motive Card purchase get auto-declined when the truck is not at the merchant?
+q032,hybrid,Other,11,other section,Disable Auto-Decline for Cards,Auto-Decline: Location Mismatch (Dashboard),Why would a Motive Card purchase get auto-declined when the truck is not at the merchant?
+q052,bm25,Hardware,13,other section,Camera Control (Camera Off),Dashcam Camera Control API,"If cameras are switched off remotely using Motive's camera-off API, do they stay off after the truck restarts?"
+q054,bm25,Products,,other section,Edit Transaction Vehicle or Asset,Fuel Purchases,What kind of purchase is given as an example for linking Motive Card transactions to assets?
+q054,dense,Products,,other section,Edit Transaction Vehicle or Asset,Card Management,What kind of purchase is given as an example for linking Motive Card transactions to assets?
+q054,hybrid,Products,,other section,Edit Transaction Vehicle or Asset,Motive Card Policy,What kind of purchase is given as an example for linking Motive Card transactions to assets?
+q054,hybrid_rerank,Products,,other section,Edit Transaction Vehicle or Asset,Assigning Motive Card to an Asset,What kind of purchase is given as an example for linking Motive Card transactions to assets?
+q062,bm25,Products,,other section,Dispatch Reports,Reassign Safety Event,In what file format can Motive's two dispatch reports be downloaded?
+q069,bm25,Release Notes,,other section,Cameras off while idling,Driver Privacy and Configurations,"If a fleet turns on the idle camera shutoff, how long will the AI Dashcam keep recording after the engine stops?"
+q084,bm25,Products,,"right article, wrong passage",Vehicle Regulation Modes,Vehicle Regulation Modes,"After a fleet is set up, can an admin bulk update several trucks between regulated and unregulated?"
+q085,bm25,Products,11,same section,Workforce Management Overview,Workforce Management Free Tier,How is AI used in Motive Workforce Management when driver qualification paperwork gets uploaded?
+q085,hybrid_rerank,Products,13,same section,Workforce Management Overview,Workforce Management Free Tier,How is AI used in Motive Workforce Management when driver qualification paperwork gets uploaded?
+q103,bm25,Hardware,20,other section,Door & Environmental Sensor Install,Factory Data Reset on Vehicle Gateway (VG3),"If a newly mounted DES-2 sensor shows no data while the gateway updates firmware, how long might pairing take?"
+q103,dense,Hardware,,other section,Door & Environmental Sensor Install,Vehicle Gateway v112 Firmware,"If a newly mounted DES-2 sensor shows no data while the gateway updates firmware, how long might pairing take?"
+q103,hybrid,Hardware,,other section,Door & Environmental Sensor Install,Environmental Sensors,"If a newly mounted DES-2 sensor shows no data while the gateway updates firmware, how long might pairing take?"
+q103,hybrid_rerank,Hardware,,same section,Door & Environmental Sensor Install,Door & Environmental Sensor,"If a newly mounted DES-2 sensor shows no data while the gateway updates firmware, how long might pairing take?"
+q104,dense,Release Notes,14,"right article, wrong passage",AI Coach: Recaps via Webhook,AI Coach: Recaps via Webhook,Does watching an AI Coach video in a third-party tablet app update its review status in Motive?
+q113,bm25,Products,12,same section,Password Expiration Preference,Fleet Users,When does a Motive dashboard user with an already lapsed password have to change it?
+q148,dense,Other,,other section,Manage Logs,Disconnect from the Vehicle Gateway,Can a driver later change drive time that the Motive Vehicle Gateway captured automatically?
+q148,hybrid,Other,11,other section,Manage Logs,Getting Started with Motive for Drivers,Can a driver later change drive time that the Motive Vehicle Gateway captured automatically?
+q151,bm25,Other,13,other section,Use of HOS exceptions,Hours of Service,How much extra driving time does the bad-weather HOS exception give a US driver?
+q152,dense,Other,11,other section,Add a driver to the fleet,Create and Edit Drivers,"When adding a new driver in Motive, what should an admin do if their email seems blocked or linked elsewhere?"
+q152,hybrid_rerank,Other,13,other section,Add a driver to the fleet,Create and Edit Drivers,"When adding a new driver in Motive, what should an admin do if their email seems blocked or linked elsewhere?"
+q154,bm25,Other,19,other section,Create a vehicle profile,Driver Logs,Can a fleet manager turn off the sleeper berth status option so that drivers no longer see it?
+q159,bm25,Partners & Integrations,,same section,Hand Off an Active Dispatch to Your Co-Driver (Team Driving),LoadAi by Optym Integration,"If team drivers swap a live load between their Driver Apps, do HOS records move along with it?"
+q159,dense,Partners & Integrations,,other section,Hand Off an Active Dispatch to Your Co-Driver (Team Driving),Switching Drivers,"If team drivers swap a live load between their Driver Apps, do HOS records move along with it?"
+q159,hybrid,Partners & Integrations,,other section,Hand Off an Active Dispatch to Your Co-Driver (Team Driving),Switching Drivers,"If team drivers swap a live load between their Driver Apps, do HOS records move along with it?"
+q159,hybrid_rerank,Partners & Integrations,,other section,Hand Off an Active Dispatch to Your Co-Driver (Team Driving),Switching Drivers,"If team drivers swap a live load between their Driver Apps, do HOS records move along with it?"
+q163,dense,Hardware,,other section,AI Dashcam Plus Installation with Angle Mount,Angle Mount for AI Dashcam Plus,Which AI Dashcam Plus accessory should a customer use if their truck's windshield is split or sharply sloped?
+q175,bm25,Products,,same section,Close Following Events,Speed Limit Data,Above what speed will Motive's AI flag a truck for tailgating?
+q175,dense,Products,,same section,Close Following Events,Regular vs Trucking Speed Limits,Above what speed will Motive's AI flag a truck for tailgating?
+q175,hybrid,Products,19,same section,Close Following Events,Regular vs Trucking Speed Limits,Above what speed will Motive's AI flag a truck for tailgating?
+q187,dense,Products,,other section,Safety Event Telematics Details,Video Recall for Dashcams & Omnicams,Can fleet admins get speed and pedal data on footage recalled from a Motive dashcam?
+q187,hybrid,Products,13,other section,Safety Event Telematics Details,Video Recall for Dashcams & Omnicams,Can fleet admins get speed and pedal data on footage recalled from a Motive dashcam?
+q192,dense,Hardware,,other section,Dashcam is not working,AI Dashcam Plus Troubleshooting,How long must the reset pinhole be held to factory reset an AI Dashcam that needs an update?
+q192,hybrid,Hardware,11,other section,Dashcam is not working,AI Dashcam Plus Troubleshooting,How long must the reset pinhole be held to factory reset an AI Dashcam that needs an update?
