@@ -139,12 +139,28 @@ A few hundred real questions from the team's own logs, with the article that res
 | Score a split; refuses to score the holdout twice | `scripts/run.py` |
 | Recompute every score with separate code, and a second significance test | `scripts/recheck.py` |
 | Write this file from the saved results | `scripts/make_report.py` |
+| Replace evidence text with positions and hashes for publication, and restore it | `scripts/publish_form.py`, `scripts/restore_questions.py` |
 
 Retrievers and metrics are imported unchanged from [retrieval-eval-lab](https://github.com/jarvisss007/retrieval-eval-lab) at commit `{H['rel_commit']}`. The git history shows the order: pre-registration, then questions and the holdout hash, then development results, then the holdout.
 
 **Checks run:** the independent recheck recomputed 7,832 values across both splits with 0 mismatches, and a sign-flip permutation test gave the same three verdicts as the bootstrap. The holdout file's hash still matches the committed one.
 
 **Article text is not in this repository.** It belongs to Motive. `data/manifest.csv` lists each article by id, URL and a hash of its text, and the scripts download it again. Articles change, so a later download may not reproduce these numbers exactly.
+
+**The questions are published without their evidence text.** Each evidence line is stored as its position in the article plus a hash (`data/questions/*.public.jsonl`). `scripts/restore_questions.py` rebuilds the full files from a fresh download and checks the rebuilt holdout against the hash committed before scoring. The question writers' working files held article text and are not published, so `scripts/freeze.py` is here to be read, not re-run.
+
+**About this history.** The study was committed step by step in a private repository. This public history is a replay of those commits with the article text removed at each step: the order, messages and author dates are the originals.
+
+## Run it again
+
+```
+python scripts/fetch_corpus.py
+python scripts/build_corpus.py
+python scripts/restore_questions.py     # stops if Motive has edited an article that a question depends on
+python scripts/recheck.py holdout       # recomputes the saved scores
+```
+
+Scoring from scratch (`scripts/run.py dev`) also needs a clone of retrieval-eval-lab in your home folder and `pip install rank_bm25 fastembed beautifulsoup4 lxml numpy`. The holdout results are already here, and `run.py` will not score the holdout a second time.
 
 Models: `BAAI/bge-small-en-v1.5` and `Xenova/ms-marco-MiniLM-L-6-v2`, both run locally through fastembed.
 """
