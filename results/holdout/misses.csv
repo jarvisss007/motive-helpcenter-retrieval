@@ -1,0 +1,33 @@
+qid,retriever,type,gold_rank_in_top20,top1,gold_title,top1_title,question
+q010,bm25,Hardware,11,other section,Gateway Changes Vehicle Info,Highway Integration with Motive,"After moving a Vehicle Gateway to the correct truck in the Motive Dashboard, what should the driver then do?"
+q018,bm25,Hardware,,other section,Smart Dashcam Disconnect Alert Missing,Getting Started with Smart Dashcam,How long does Motive wait before alerting that a DC-series Smart Dashcam has been unplugged?
+q018,hybrid,Hardware,12,other section,Smart Dashcam Disconnect Alert Missing,Getting Started with Smart Dashcam,How long does Motive wait before alerting that a DC-series Smart Dashcam has been unplugged?
+q019,dense,Products,12,same section,Share Live Location (Mobile Browser),Share Live Location,What will a broker see after opening a truck-tracking link that a fleet manager sent from a phone browser?
+q026,dense,Other,17,other section,Common Mobile App Issues,Motive Analytics Data Fields,"For the daily 10-hour rest violation, what is the shortest block of off-duty time that counts toward a driver's total?"
+q036,bm25,Products,,other section,Verify VG Installation,Asset Gateway Troubleshooting,Where in Motive can an installer rerun the Vehicle Gateway check days after the unit was fitted?
+q036,hybrid,Products,12,other section,Verify VG Installation,Install Vehicle Gateway,Where in Motive can an installer rerun the Vehicle Gateway check days after the unit was fitted?
+q049,bm25,Release Notes,15,other section,Driver App v89,Unidentified Trips,Which Driver App release added the option to turn down suggested unidentified trips that conflict?
+q049,dense,Release Notes,20,other section,Driver App v89,Unidentified Trips Review in Driver Walkthrough,Which Driver App release added the option to turn down suggested unidentified trips that conflict?
+q049,hybrid,Release Notes,13,other section,Driver App v89,Unidentified Trips,Which Driver App release added the option to turn down suggested unidentified trips that conflict?
+q059,dense,Release Notes,17,other section,AI Coach,Motive AI Coach,When does AI Coach flip a safety event to coached without a manager doing it manually?
+q059,hybrid_rerank,Release Notes,14,same section,AI Coach,AI Coach: Expanded Coverage,When does AI Coach flip a safety event to coached without a manager doing it manually?
+q072,dense,Products,13,same section,Roles and Permissions,Fleet Users,Can a Motive user with the default Manager role open the Admin panel and modify organization-wide configuration?
+q078,bm25,Products,,other section,Performance Overview,Performance Hub Coaches tab,What does the Motive AI Coach in the Performance hub produce to help drivers improve?
+q080,dense,Products,,other section,Messages Overview,Dispatch,What ways can dispatchers narrow down their inbox in Motive Messages to find urgent items?
+q124,bm25,Release Notes,11,other section,Asset Gateway support for DES-2 and ES-2,Install Door & Environmental Sensor,Which Asset Gateway Mini version can now be picked to relay door and temperature sensor readings?
+q125,dense,Other,17,same section,Dashboard Access for Past-Due Accounts,Billing and Payments,Can a past-due Motive customer ask for more time to pay before any invoice exists?
+q135,dense,Products,20,other section,Video Recall in Vehicle History,Video Recall for Dashcams & Omnicams,"If a customer needs the telematics overlay on footage they pulled as a Motive Video Recall timelapse, what should they do?"
+q156,bm25,Other,,other section,Install AI Dashcam Plus,AI Dashcam Plus Installation Revamp,"During AI Dashcam Plus install verification, how does the Fleet App communicate with the device and what gets checked?"
+q156,hybrid,Other,14,other section,Install AI Dashcam Plus,AI Dashcam Plus Installation Revamp,"During AI Dashcam Plus install verification, how does the Fleet App communicate with the device and what gets checked?"
+q167,bm25,Hardware,19,other section,Wi-Fi Hotspot Troubleshooting,Vehicle Gateway Settings,How recently must the truck have been running for the Vehicle Gateway hotspot network name to show up?
+q169,dense,Products,,other section,Mobile Device Usage Events,AI Dashcam Overview,"Can the Motive AI Dashcam catch a driver with a phone resting in their lap, or only one held up?"
+q173,bm25,Products,,other section,Track Vehicle Speed,Getting Started with Motive for Drivers,How can an admin find out how fast a truck was travelling on an earlier Motive trip?
+q173,hybrid,Products,11,other section,Track Vehicle Speed,Getting Started with Motive for Drivers,How can an admin find out how fast a truck was travelling on an earlier Motive trip?
+q177,bm25,Products,,other section,Permission to Request Live Stream,Introduction,Where can a Motive fleet manager watch AI Dashcam footage from a vehicle as it happens?
+q177,dense,Products,,other section,Permission to Request Live Stream,Live Stream on Fleet App,Where can a Motive fleet manager watch AI Dashcam footage from a vehicle as it happens?
+q177,hybrid,Products,,other section,Permission to Request Live Stream,Introduction,Where can a Motive fleet manager watch AI Dashcam footage from a vehicle as it happens?
+q181,bm25,Other,,"right article, wrong passage",Getting Started with Motive for Drivers,Getting Started with Motive for Drivers,How long must a truck sit still before the Motive Driver App prompts about changing duty status?
+q181,hybrid,Other,,other section,Getting Started with Motive for Drivers,Duty Status,How long must a truck sit still before the Motive Driver App prompts about changing duty status?
+q181,hybrid_rerank,Other,13,other section,Getting Started with Motive for Drivers,Stationary Time,How long must a truck sit still before the Motive Driver App prompts about changing duty status?
+q182,dense,Products,,other section,Pay Your Bill,Lost or Stolen Card,A customer's Motive Card bill payment bounced for lack of funds; what should they verify with their bank?
+q182,hybrid,Products,16,same section,Pay Your Bill,Billing and Payments,A customer's Motive Card bill payment bounced for lack of funds; what should they verify with their bank?
