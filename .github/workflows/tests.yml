@@ -1,0 +1,19 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Get the retrieval library at the commit the study names
+        run: |
+          git clone https://github.com/jarvisss007/retrieval-eval-lab "$HOME/retrieval-eval-lab"
+          git -C "$HOME/retrieval-eval-lab" checkout 34093ea
+      - name: Install what the tests need (no model is loaded)
+        run: pip install "flask>=3.0" "numpy>=1.26" "rank_bm25==0.2.2" "pytest>=8.0"
+      - run: python -m pytest -q

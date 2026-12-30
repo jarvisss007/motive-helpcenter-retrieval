@@ -1,0 +1,229 @@
+{
+  "id": "AnswerFinderBudget1",
+  "name": "Help-center answer within a token budget",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ask",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a6867ce2-9ef6-5a39-9c2c-9519f064d852",
+      "name": "Question arrives",
+      "webhookId": "ab8052ad-860a-52f5-b31c-e6b491bed244"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "efa8051a-0a50-5363-ba50-cbe3d8bf0adb",
+              "name": "question",
+              "value": "={{ $json.body.question }}",
+              "type": "string"
+            },
+            {
+              "id": "47c01434-687a-52e5-a067-7aa76e27f1a5",
+              "name": "budget_tokens",
+              "value": "={{ $json.body.budget_tokens ?? 1000 }}",
+              "type": "number"
+            },
+            {
+              "id": "a2167796-1388-52b9-a417-112f155dc829",
+              "name": "method",
+              "value": "hybrid_rerank",
+              "type": "string"
+            },
+            {
+              "id": "b5a92a9b-470f-5f6a-aa2e-8ad6809823b8",
+              "name": "k",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "434e3308-7eab-57c5-ad5b-c81c7346b31c",
+              "name": "k_small",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "1694e1b5-24ff-55d7-8890-48061394497e",
+              "name": "api",
+              "value": "http://127.0.0.1:8791",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "5e303061-0d65-5a85-ad19-2d2c5acca524",
+      "name": "Settings"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').item.json.api }}/api/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Settings').item.json.question, method: $('Settings').item.json.method, k: $('Settings').item.json.k, source: 'n8n' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "e2585fd9-dfe3-5a37-8825-588b60eda650",
+      "name": "Search with 5 passages"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3d9f6bdd-9c42-5aff-93a8-147aaaf59eeb",
+              "leftValue": "={{ $json.tokens }}",
+              "rightValue": "={{ $('Settings').item.json.budget_tokens }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "354e7c36-8ed9-5ce7-a601-93c9c7ed5b15",
+      "name": "Over the token budget?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').item.json.api }}/api/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Settings').item.json.question, method: $('Settings').item.json.method, k: $('Settings').item.json.k_small, source: 'n8n' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -120
+      ],
+      "id": "e35d6abe-fa23-5e8a-aad1-a3ab2cdfed12",
+      "name": "Search again with 3 passages"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { question: $json.question, method: $json.method, passages_sent: $json.k, words: $json.words, tokens: $json.tokens, budget_tokens: $('Settings').item.json.budget_tokens, within_budget: $json.tokens <= $('Settings').item.json.budget_tokens, log_id: $json.log_id, articles: $json.passages.map(p => ({ rank: p.rank, title: p.title, url: p.url, words: p.words })), context: $json.passages.map(p => p.text).join('\\n\\n') } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "d8ec8207-155a-5d83-ad94-80898bce8930",
+      "name": "Reply"
+    }
+  ],
+  "connections": {
+    "Question arrives": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Search with 5 passages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search with 5 passages": {
+      "main": [
+        [
+          {
+            "node": "Over the token budget?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Over the token budget?": {
+      "main": [
+        [
+          {
+            "node": "Search again with 3 passages",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search again with 3 passages": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

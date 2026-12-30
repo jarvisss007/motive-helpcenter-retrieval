@@ -7,3 +7,4 @@ data/questions/all.jsonl
 data/questions/dev.jsonl
 data/questions/holdout.jsonl
 data/questions/batch_*.jsonl
+.pytest_cache/

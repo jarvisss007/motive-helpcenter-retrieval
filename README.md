@@ -6,6 +6,42 @@ An independent study, not affiliated with or commissioned by Motive. It uses onl
 
 **The test.** 4,981 passages from 1,359 public articles. 194 questions written in a sales rep's voice. The rules, settings and hypotheses were committed before any question was written, and the 96 held-out questions were scored once. All four methods run on a laptop CPU with open-source models; no language model is called.
 
+## Try it
+
+**[Live demo](https://jarvisss007.github.io/motive-helpcenter-retrieval/)**: pick any of the 96 held-out questions and see which articles each method would hand to a model, where the passage with the answer lands, and what that context costs in tokens. The page replays the stored results, so it shows article titles and links and none of Motive's text.
+
+The study also runs as a small tool on your own machine, in `app/`:
+
+| Part | What it does |
+|---|---|
+| Web app (`app/server.py`, `app/static/`) | Type a question, choose a method, and see the passages, the words and tokens that would be sent, and the search time. One button runs all four methods side by side. |
+| Query log (`app/store.py`) | Every question goes into a SQLite table. A summary query gives questions, tokens and cost per method at a price per million tokens that you set. |
+| n8n workflow (`app/n8n/context_budget.workflow.json`) | A question arrives at a webhook. The workflow searches with 5 passages and, if that is over the token budget, searches again with 3 before it replies. Built and run on n8n 2.50.22. |
+| Tests (`tests/`) | 12 tests call the app through its HTTP routes on a small made-up help center, with the real keyword retriever. GitHub Actions runs them on every push. |
+
+![The app running one question through all four methods, above its query log](docs/app.jpg)
+
+```mermaid
+flowchart LR
+  A[Question arrives at webhook] --> B[Settings: budget and method]
+  B --> C[Search with 5 passages]
+  C --> D{Over the token budget?}
+  D -- yes --> E[Search again with 3 passages]
+  D -- no --> F[Reply: context, tokens, articles]
+  E --> F
+```
+
+```
+pip install -r app/requirements.txt
+python -m pytest                        # the tests need no corpus and no model
+python app/server.py                    # http://127.0.0.1:8791, needs the corpus from "Run it again" below
+python app/server.py --methods bm25     # keyword search only, loads no model
+```
+
+All of these need a clone of retrieval-eval-lab in your home folder, or `REL_PATH` set to one. To use the workflow, import the file into n8n, publish it, and post `{"question": "...", "budget_tokens": 1000}` to its `/webhook/ask` address while the app is running.
+
+What this is not: it is not a hosted service and it is not connected to Motive's systems. No model writes an answer here; the tool stops at the context a model would receive. The workflow has been run on one laptop.
+
 ## Conclusions first
 
 1. **None of the three pre-registered comparisons clears the bar on 96 held-out questions.** Two are positive with intervals that exclude zero, but neither survives the correction for running three tests (table below). The honest reading is "promising, not proven at this sample size".

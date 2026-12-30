@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help-center answer finder</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main>
+  <h1>Help-center answer finder</h1>
+  <p class="lede">Ask a question. The app finds the passages most likely to hold the answer and shows how much context it would send to a model, so the search methods can be compared on quality and on cost. <span id="corpus"></span></p>
+
+  <section class="panel">
+    <form id="ask" class="row">
+      <div class="grow"><label for="question">Question</label><input id="question" type="text" maxlength="500" placeholder="How do I reset a locked account?" required></div>
+      <div><label for="method">Search method</label><select id="method"></select></div>
+      <div><label for="k">Passages to send</label><select id="k"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></div>
+      <button class="primary" id="go" type="submit">Search</button>
+      <button id="compare" type="button" title="Runs the same question through every method">Compare all methods</button>
+    </form>
+    <div id="error" class="error" hidden></div>
+    <div id="comparison" class="scroll" hidden></div>
+    <div id="result" hidden>
+      <div class="meter" id="meter"></div>
+      <div id="passages"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2 class="grow">Query log</h2>
+      <div><label for="price" title="Your model's price in US dollars per million input tokens. 3 is only an example.">Price per million input tokens (USD, example)</label><input id="price" type="number" min="0" step="0.01" value="3"></div>
+    </div>
+    <p class="note">Every question is written to a SQLite table. Tokens are words times the conversion the study states; cost is tokens at the price you set. <span id="sources"></span></p>
+    <div class="scroll"><table id="summary"></table></div>
+    <h2 class="gap">Latest questions</h2>
+    <div class="scroll"><table id="recent"></table></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

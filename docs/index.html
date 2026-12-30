@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which search method finds the answer, and what does it cost?</title>
+<meta name="description" content="Four retrieval methods compared on 96 held-out questions over a public help center: where each one ranks the answer and how many tokens it sends.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <h1>Which search method finds the answer, and what does it cost?</h1>
+  <p class="lede">Four ways of searching Motive's public help center, compared on 96 questions that were set aside and scored once. Pick a question to see which articles each method would hand to a model, where the passage with the answer lands, and how many tokens that context costs. <a href="https://github.com/jarvisss007/motive-helpcenter-retrieval">Method, limits and code</a>.</p>
+
+  <section class="panel">
+    <div class="row">
+      <h2 class="grow">All 96 questions</h2>
+      <div><label>Passages sent to the model</label><span id="depths"></span></div>
+    </div>
+    <div class="scroll"><table id="overall"></table></div>
+    <p class="note" id="conversion"></p>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <div class="grow"><label for="pick">Question</label><select id="pick"></select></div>
+      <button id="prev" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+    </div>
+    <p class="note gap" id="answer"></p>
+    <div class="cols" id="cards"></div>
+  </section>
+
+  <p class="note gap">This page replays stored results, so it needs no server. Article text is not republished here: titles are read from each link and open Motive's own help center. The questions were written by a model from the articles and checked by script, which is a stated limit of the study. An independent project, not affiliated with Motive.</p>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>
