@@ -1,0 +1,29 @@
+{
+ "skipped": [
+  {
+   "doc_id": "hc-8150315587741",
+   "reason": "Short troubleshooting stub; no line of at least 60 characters states an answerable fact."
+  },
+  {
+   "doc_id": "hc-31206507509277",
+   "reason": "Two tries at a quote unique to this article failed; its installation sentences also appear in another article."
+  },
+  {
+   "doc_id": "hc-14101036913693",
+   "reason": "Steps-only article with every text line split into fragments; no line of 60+ characters states a specific fact."
+  },
+  {
+   "doc_id": "hc-11580311177245",
+   "reason": "No unique quote: the wire-color sentences tried are duplicated in another article."
+  },
+  {
+   "doc_id": "hc-11558346435485",
+   "reason": "no unique quote: the answer sentences also appear in another article"
+  },
+  {
+   "doc_id": "hc-34084968772125",
+   "reason": "no unique quote: the factual sentences also appear in another article"
+  }
+ ],
+ "failed_checks": []
+}
